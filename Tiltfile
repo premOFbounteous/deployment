@@ -7,8 +7,19 @@ nerdctl_build(
    dockerfile='./frontend-app/Dockerfile'
 )
 
+nerdctl_build(
+   ref='backend',
+   context='./backend-app',
+   dockerfile='./backend-app/Dockerfile'
+)
 
 # Apply Kubernetes manifests
+
+# Apply Kubernetes manifests
+k8s_yaml(helm("./charts/backend"))
+
+k8s_resource("backend", port_forwards=3000)
+
 k8s_yaml(helm("./charts/frontend"))
 
 k8s_resource("frontend", port_forwards=5173)
